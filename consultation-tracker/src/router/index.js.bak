@@ -1,0 +1,58 @@
+import { createRouter, createWebHistory } from 'vue-router';
+import HomeView from '../views/HomeView.vue';
+import RecordsView from '../views/RecordsView.vue';
+import RecordFormView from '../views/RecordFormView.vue';
+import StatisticsView from '../views/StatisticsView.vue';
+import SettingsView from '../views/SettingsView.vue';
+
+const routes = [
+  {
+    path: '/',
+    name: 'home',
+    component: HomeView,
+    meta: { title: '首页' }
+  },
+  {
+    path: '/records',
+    name: 'records',
+    component: RecordsView,
+    meta: { title: '记录列表' }
+  },
+  {
+    path: '/record/new',
+    name: 'record-new',
+    component: RecordFormView,
+    meta: { title: '新增记录' }
+  },
+  {
+    path: '/record/:id',
+    name: 'record-edit',
+    component: RecordFormView,
+    meta: { title: '编辑记录' }
+  },
+  {
+    path: '/statistics',
+    name: 'statistics',
+    component: StatisticsView,
+    meta: { title: '统计报告' }
+  },
+  {
+    path: '/settings',
+    name: 'settings',
+    component: SettingsView,
+    meta: { title: '设置' }
+  }
+];
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes
+});
+
+// 路由守卫，设置页面标题
+router.beforeEach((to, from, next) => {
+  document.title = `${to.meta.title || '会诊记录'} - 会诊记录工具`;
+  next();
+});
+
+export default router;

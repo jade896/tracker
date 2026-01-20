@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科室管理功能演示</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #0ea5e9;
+            margin-bottom: 10px;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .success {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            color: #065f46;
+        }
+        .info {
+            background: #dbeafe;
+            border-left: 4px solid #3b82f6;
+            color: #1e40af;
+        }
+        .warning {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            color: #92400e;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .feature-list li:before {
+            content: "✅";
+            margin-right: 10px;
+        }
+        .file-list {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #0ea5e9;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 10px 10px 10px 0;
+            transition: background 0.3s;
+        }
+        .button:hover {
+            background: #0284c7;
+        }
+        .button.secondary {
+            background: #6b7280;
+        }
+        .button.secondary:hover {
+            background: #4b5563;
+        }
+        code {
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 科室管理功能</h1>
+        <p style="color: #6b7280; margin-top: 0;">临床药师会诊记录工具 - 新功能演示</p>
+
+        <div class="status success">
+            <strong>✅ 功能已完成开发</strong><br>
+            科室管理功能已完全实现，包含添加、删除、查看等完整功能。
+        </div>
+
+        <h2>📋 功能清单</h2>
+        <ul class="feature-list">
+            <li>默认科室列表（20个预设科室）</li>
+            <li>添加自定义科室</li>
+            <li>删除自定义科室</li>
+            <li>科室列表实时更新</li>
+            <li>本地数据存储</li>
+            <li>与记录系统无缝集成</li>
+            <li>智能去重检测</li>
+            <li>科室使用统计</li>
+        </ul>
+
+        <h2>📁 新增文件</h2>
+        <div class="file-list">
+src/services/departmentService.js    ← 科室管理核心服务<br>
+src/views/DepartmentsView.vue        ← 科室管理页面<br>
+DEPARTMENT_GUIDE.md                ← 使用指南<br>
+FEATURES_UPDATE.md                 ← 更新说明<br>
+TROUBLESHOOTING.md                ← 故障排除
+        </div>
+
+        <h2>🔧 修改文件</h2>
+        <div class="file-list">
+src/router/index.js                ← 添加科室管理路由<br>
+src/views/SettingsView.vue         ← 添加科室管理入口<br>
+src/views/RecordFormView.vue       ← 支持自定义科室<br>
+src/views/RecordsView.vue          ← 支持自定义科室
+        </div>
+
+        <h2>🚀 如何访问</h2>
+        
+        <div class="status info">
+            <strong>📱 访问地址</strong><br><br>
+            请在浏览器中打开以下地址之一：
+            <div style="margin-top: 10px;">
+                <code>http://localhost:3000/departments</code><br>
+                <code>http://localhost:3001/departments</code><br>
+                <code>http://localhost:3002/departments</code><br>
+                <code>http://localhost:3003/departments</code><br>
+                <code>http://localhost:3004/departments</code><br>
+                <code>http://localhost:3005/departments</code>
+            </div>
+        </div>
+
+        <h2>💡 使用步骤</h2>
+        <ol style="line-height: 1.8;">
+            <li>启动开发服务器：<code>npm run dev</code></li>
+            <li>查看控制台输出的地址（通常显示 "Local: http://localhost:xxxx/"）</li>
+            <li>在浏览器中访问该地址</li>
+            <li>点击底部导航「设置」</li>
+            <li>点击「数据管理」→「科室管理」</li>
+            <li>开始添加您的自定义科室</li>
+        </ol>
+
+        <h2>🎯 快速操作</h2>
+        <p>在科室管理页面，您可以：</p>
+        <ul style="line-height: 1.8;">
+            <li><strong>添加科室</strong>：在输入框输入名称，点击「添加」</li>
+            <li><strong>删除科室</strong>：点击自定义科室右侧的删除按钮</li>
+            <li><strong>查看列表</strong>：默认科室显示为灰色（不可删除），自定义科室显示为蓝色（可删除）</li>
+        </ul>
+
+        <h2>⚠️ 常见问题</h2>
+        <div class="status warning">
+            <strong>如果无法访问科室管理页面：</strong><br><br>
+            1. 检查开发服务器是否正在运行<br>
+            2. 确认端口号是否正确<br>
+            3. 查看控制台是否有错误信息<br>
+            4. 参考 TROUBLESHOOTING.md 文档
+        </div>
+
+        <h2>📖 更多文档</h2>
+        <p>详细文档请查看：</p>
+        <ul>
+            <li><strong>DEPARTMENT_GUIDE.md</strong> - 科室管理详细使用指南</li>
+            <li><strong>FEATURES_UPDATE.md</strong> - 新功能更新说明</li>
+            <li><strong>TROUBLESHOOTING.md</strong> - 故障排除指南</li>
+            <li><strong>README.md</strong> - 项目整体说明</li>
+        </ul>
+
+        <div style="margin-top: 40px; padding-top: 20px; border-top: 2px solid #e5e7eb; text-align: center; color: #6b7280;">
+            <p><strong>科室管理功能 v1.0</strong></p>
+            <p>开发完成时间：2026-01-18</p>
+            <p>开发者：Claude Code</p>
+        </div>
+    </div>
+
+    <script>
+        // 自动检测端口提示
+        window.onload = function() {
+            // 检查URL参数
+            const urlParams = new URLSearchParams(window.location.search);
+            const port = urlParams.get('port');
+            if (port) {
+                console.log('检测到端口参数:', port);
+                console.log('建议访问: http://localhost:' + port + '/departments');
+            }
+        };
+    </script>
+</body>
+</html>
